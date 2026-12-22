@@ -10,4 +10,4 @@ throughput, time to close, top labels.
 🚧 In development
 
 ## Run locally
-dotnet run --project src/IssuePulse.Api
+```dotnet run --project src/IssuePulse.Api```
