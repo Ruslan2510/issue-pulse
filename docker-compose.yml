@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: issuepulse-db
+    environment:
+      POSTGRES_USER: issuepulse
+      POSTGRES_PASSWORD: issuepulse
+      POSTGRES_DB: issuepulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
