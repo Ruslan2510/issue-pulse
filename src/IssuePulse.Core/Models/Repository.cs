@@ -16,4 +16,6 @@ public class Repository
 	public string? LastSyncError { get; set; }
 
 	public ICollection<Issue> Issues { get; set; } = new List<Issue>();
+	public ICollection<Label> Labels { get; set; } = new List<Label>();
+	public ICollection<UserRepository> UserRepositories { get; set; } = new List<UserRepository>();
 }
