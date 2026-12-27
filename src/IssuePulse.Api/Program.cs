@@ -1,5 +1,4 @@
-using IssuePulse.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using IssuePulse.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,9 +8,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(o => o
-	.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
-	.UseSnakeCaseNamingConvention());
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
