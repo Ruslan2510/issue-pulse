@@ -17,6 +17,10 @@ public static class DependencyInjection
 			.UseNpgsql(configuration.GetConnectionString("DefaultConnection"))
 			.UseSnakeCaseNamingConvention());
 
+		services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+		services.AddSingleton(TimeProvider.System);
+		services.AddSingleton<ITokenGenerator, JwtTokenGenerator>();
+
 		services.AddScoped<IAuthService, AuthService>();
 		services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 		return services;

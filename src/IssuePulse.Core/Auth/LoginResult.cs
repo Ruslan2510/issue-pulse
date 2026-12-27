@@ -2,7 +2,7 @@
 
 public abstract record LoginResult
 {
-	private LoginResult() { }   // наследники только внутри этого типа
+	private LoginResult() { }
 
 	public sealed record Success(string AccessToken, int ExpiresIn) : LoginResult;
 	public sealed record InvalidCredentials : LoginResult;

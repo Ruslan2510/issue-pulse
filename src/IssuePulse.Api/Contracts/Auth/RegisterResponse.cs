@@ -1,6 +1,6 @@
 ﻿namespace IssuePulse.Api.Contracts.Auth;
 
-record RegisterResponse(
+public record RegisterResponse(
 	Guid Id,
 	string Email
 );

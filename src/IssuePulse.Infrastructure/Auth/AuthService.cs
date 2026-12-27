@@ -11,16 +11,45 @@ public class AuthService : IAuthService
 {
 	private readonly AppDbContext _dbContext;
 	private readonly IPasswordHasher<User> _passwordHasher;
+	private readonly ITokenGenerator _tokenGenerator;
 
-	public AuthService(AppDbContext dbContext, IPasswordHasher<User> passwordHasher)
+	public AuthService(AppDbContext dbContext, IPasswordHasher<User> passwordHasher, ITokenGenerator tokenGenerator)
 	{
 		_dbContext = dbContext;
 		_passwordHasher = passwordHasher;
+		_tokenGenerator = tokenGenerator;
 	}
 
-	public Task<LoginResult> LoginAsync(string email, string password, CancellationToken cancellationToken)
+	public async Task<LoginResult> LoginAsync(string email, string password, CancellationToken cancellationToken)
 	{
-		throw new NotImplementedException();
+		ArgumentException.ThrowIfNullOrWhiteSpace(email);
+		ArgumentException.ThrowIfNullOrWhiteSpace(password);
+
+		var normalizedEmail = email.Trim().ToLowerInvariant();
+
+		var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == normalizedEmail, cancellationToken);
+	
+		if (user is null)
+		{
+			return new LoginResult.InvalidCredentials();
+		}
+
+		var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+
+		if (result == PasswordVerificationResult.Failed)
+		{
+			return new LoginResult.InvalidCredentials();
+		}
+		
+		if (result == PasswordVerificationResult.SuccessRehashNeeded)
+		{
+			user.PasswordHash = _passwordHasher.HashPassword(user, password);
+			await _dbContext.SaveChangesAsync(cancellationToken);
+		}
+
+		var (token, expiresIn) = _tokenGenerator.GenerateToken(user.Id);
+
+		return new LoginResult.Success(token, expiresIn);
 	}
 
 	public async Task<RegisterResult> RegisterAsync(string email, string password, CancellationToken cancellationToken)
