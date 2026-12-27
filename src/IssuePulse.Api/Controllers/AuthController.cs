@@ -44,7 +44,7 @@ public class AuthController : ControllerBase
 
 	[Authorize]
 	[HttpGet("me")]
-	public async Task<IActionResult> GetMe(CancellationToken cancellationToken)
+	public IActionResult GetMe(CancellationToken cancellationToken)
 	{
 		var userId = User.FindFirstValue("sub") ?? throw new InvalidOperationException("User ID not found.");
 		return Ok(userId);

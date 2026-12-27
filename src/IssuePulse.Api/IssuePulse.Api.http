@@ -1,6 +1,6 @@
 @IssuePulse.Api_HostAddress = http://localhost:5025
 
-###ragistration → 201
+###registration → 201
 POST {{IssuePulse.Api_HostAddress}}/api/auth/register
 Content-Type: application/json
 
