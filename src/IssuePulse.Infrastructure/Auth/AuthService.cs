@@ -12,12 +12,18 @@ public class AuthService : IAuthService
 	private readonly AppDbContext _dbContext;
 	private readonly IPasswordHasher<User> _passwordHasher;
 	private readonly ITokenGenerator _tokenGenerator;
+	private readonly TimeProvider _timeProvider;
 
-	public AuthService(AppDbContext dbContext, IPasswordHasher<User> passwordHasher, ITokenGenerator tokenGenerator)
+	public AuthService(
+		AppDbContext dbContext, 
+		IPasswordHasher<User> passwordHasher, 
+		ITokenGenerator tokenGenerator, 
+		TimeProvider timeProvider)
 	{
 		_dbContext = dbContext;
 		_passwordHasher = passwordHasher;
 		_tokenGenerator = tokenGenerator;
+		_timeProvider = timeProvider;
 	}
 
 	public async Task<LoginResult> LoginAsync(string email, string password, CancellationToken cancellationToken)
@@ -71,7 +77,7 @@ public class AuthService : IAuthService
 			Id = Guid.CreateVersion7(),
 			Email = normalizedEmail,
 			PasswordHash = string.Empty,
-			CreatedAt = DateTimeOffset.UtcNow
+			CreatedAt = _timeProvider.GetUtcNow()
 		};
 
 		user.PasswordHash = _passwordHasher.HashPassword(user, password);
