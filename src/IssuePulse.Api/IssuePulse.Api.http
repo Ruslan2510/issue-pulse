@@ -1,6 +1,46 @@
 @IssuePulse.Api_HostAddress = http://localhost:5025
 
-GET {{IssuePulse.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+###registration → 201
+POST {{IssuePulse.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
 
-###
+{ "email": "Test@Example.com ", "password": "password123" }
+
+### the same email → 409
+POST {{IssuePulse.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "password123" }
+
+### invalid data → 400
+POST {{IssuePulse.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "not-an-email", "password": "123" }
+
+
+### login OK → 200
+# @name login
+POST {{IssuePulse.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "password123" }
+
+### wrong password → 401
+POST {{IssuePulse.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "wrong-password" }
+
+### unknown email → 401
+POST {{IssuePulse.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "nobody@example.com", "password": "password123" }
+
+### me with token → 200
+GET {{IssuePulse.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### me without token → 401
+GET {{IssuePulse.Api_HostAddress}}/api/auth/me

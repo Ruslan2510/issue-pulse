@@ -17,6 +17,7 @@ throughput, time to close, top labels.
 ## Run locally
 ```bash
 docker compose up -d
+dotnet user-secrets set "Jwt:Key" "<any random string, 32+ characters>" --project src/IssuePulse.Api
 dotnet ef database update --project src/IssuePulse.Infrastructure --startup-project src/IssuePulse.Api
 dotnet run --project src/IssuePulse.Api
 ```

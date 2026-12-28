@@ -1,5 +1,5 @@
-using IssuePulse.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using IssuePulse.Api.Extensions;
+using IssuePulse.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,9 +9,10 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(o => o
-	.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
-	.UseSnakeCaseNamingConvention());
+builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -23,6 +24,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
