@@ -17,6 +17,21 @@ public static class AuthenticationExtensions
 			throw new InvalidOperationException("Jwt:Key is missing or shorter than 32 characters.");
 		}
 
+		if (string.IsNullOrWhiteSpace(jwt.Issuer))
+		{
+			throw new InvalidOperationException("Jwt:Issuer is missing.");
+		}
+
+		if (string.IsNullOrWhiteSpace(jwt.Audience))
+		{
+			throw new InvalidOperationException("Jwt:Audience is missing.");
+		}
+
+		if (jwt.AccessTokenLifetimeMinutes <= 0)
+		{
+			throw new InvalidOperationException("Jwt:AccessTokenLifetimeMinutes must be greater than 0.");
+		}
+
 		services
 			.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 			.AddJwtBearer(o =>
