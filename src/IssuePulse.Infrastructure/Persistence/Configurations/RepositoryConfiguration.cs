@@ -14,7 +14,8 @@ public class RepositoryConfiguration : IEntityTypeConfiguration<Repository>
 			.HasColumnName("github_id");
 
 		builder.HasIndex(r => r.GitHubId)
-			.IsUnique();
+			.IsUnique()
+			.HasDatabaseName(ConstraintNames.RepositoriesGitHubId); ;
 
 		builder.Property(r => r.Name)
 			.IsRequired()

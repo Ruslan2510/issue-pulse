@@ -15,7 +15,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 			.HasMaxLength(254);
 
 		builder.HasIndex(u => u.Email)
-			.IsUnique();
+			.IsUnique()
+			.HasDatabaseName(ConstraintNames.UsersEmail);
 
 		builder.Property(u => u.PasswordHash)
 			.IsRequired()

@@ -8,7 +8,8 @@ public class UserRepositoryConfiguration : IEntityTypeConfiguration<UserReposito
 {
 	public void Configure(EntityTypeBuilder<UserRepository> builder)
 	{
-		builder.HasKey(ur => new { ur.UserId, ur.RepositoryId });
+		builder.HasKey(ur => new { ur.UserId, ur.RepositoryId })
+			.HasName(ConstraintNames.UserRepositoriesPrimaryKey);
 
 		builder.HasIndex(i => i.RepositoryId);
 

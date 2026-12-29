@@ -3,7 +3,6 @@ using IssuePulse.Core.Models;
 using IssuePulse.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 
 namespace IssuePulse.Infrastructure.Auth;
 
@@ -88,7 +87,7 @@ public class AuthService : IAuthService
 		{
 			await _dbContext.SaveChangesAsync(cancellationToken);
 		}
-		catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "ix_users_email" })
+		catch (DbUpdateException ex) when (ex.IsUniqueViolation(ConstraintNames.UsersEmail))
 		{
 			return new RegisterResult.EmailTaken();
 		}
