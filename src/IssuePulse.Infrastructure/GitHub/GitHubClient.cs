@@ -4,13 +4,13 @@ using System.Net.Http.Json;
 
 namespace IssuePulse.Infrastructure.GitHub;
 
-public class GitHubClient : IGitHubClient
+internal class GitHubClient : IGitHubClient
 {
 	private readonly HttpClient _httpClient;
 
-	public GitHubClient()
+	public GitHubClient(HttpClient httpClient)
 	{
-		_httpClient = new HttpClient();
+		_httpClient = httpClient;
 	}
 
 	public async Task<GitHubRepositoryResult> GetRepositoryAsync(string owner, string name, CancellationToken cancellationToken)
