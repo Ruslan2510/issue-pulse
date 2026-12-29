@@ -1,9 +1,11 @@
 ﻿using IssuePulse.Core.Auth;
 using IssuePulse.Core.GitHub;
 using IssuePulse.Core.Models;
+using IssuePulse.Core.Repositories;
 using IssuePulse.Infrastructure.Auth;
 using IssuePulse.Infrastructure.GitHub;
 using IssuePulse.Infrastructure.Persistence;
+using IssuePulse.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -33,6 +35,7 @@ public static class DependencyInjection
 
 		services.AddScoped<IAuthService, AuthService>();
 		services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+		services.AddScoped<IRepositoryService, RepositoryService>();
 		return services;
 	}
 }

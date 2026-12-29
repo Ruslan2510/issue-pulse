@@ -1,6 +1,3 @@
 ﻿namespace IssuePulse.Api.Contracts.Auth;
 
-public record LoginResponse(
-	string AccessToken, 
-	int ExpiresIn
-);
+public record LoginResponse(string AccessToken, int ExpiresIn);
